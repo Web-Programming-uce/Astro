@@ -1,0 +1,57 @@
+---
+import { Image } from 'astro:assets';
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import Section from '../components/Section.astro';
+import Card from '../components/Card.astro';
+import Footer from '../components/Footer.astro';
+import Faq from '../components/Faq.jsx';
+import demo from '../assets/demo.svg';
+
+const features = [
+  ['Courses', 'See your subjects in one place.'],
+  ['Grades', 'Check your academic progress.'],
+  ['Profiles', 'Keep student information organized.'],
+];
+const team = ['Jose', 'Darwin', 'Jostin'];
+---
+<Layout title="Academic Portal" description="A simple web portal to manage academic information.">
+  <Header />
+  <main>
+    <Hero title="Hello, Academic Portal!" subtitle="Your academic information, simple and in one place.">
+      <a class="button" href="#demo">See the demo</a>
+    </Hero>
+    <Section id="about" title="About the project">
+      <p>Academic Portal is a web application built as our final project for WEB Programming.</p>
+    </Section>
+    <Section id="problem" title="The problem">
+      <p>Academic information is often scattered, which makes it slow to find.</p>
+    </Section>
+    <Section id="value" title="Value proposition">
+      <p>One clean and easy portal for students and teachers.</p>
+    </Section>
+    <Section id="features" title="Features">
+      <div class="grid">{features.map(([title, text]) => <Card title={title}>{text}</Card>)}</div>
+    </Section>
+    <Section id="benefits" title="Benefits">
+      <ul><li>Saves time.</li><li>Easy to use.</li><li>Works on phones, tablets and computers.</li></ul>
+    </Section>
+    <Section id="technologies" title="Technologies">
+      <p>Next.js (portal), Astro, React and CSS (landing page).</p>
+    </Section>
+    <Section id="demo" title="Demo">
+      <Image src={demo} alt="Illustration of the Academic Portal dashboard" loading="lazy" />
+    </Section>
+    <Section id="team" title="Development team">
+      <div class="grid">{team.map((name) => <Card title={name}>Developer</Card>)}</div>
+    </Section>
+    <Section id="faq" title="FAQ">
+      <Faq client:visible />
+    </Section>
+    <Section id="start" title="Ready to start?">
+      <a class="button" href="#features">Explore the portal</a>
+    </Section>
+  </main>
+  <Footer />
+</Layout>

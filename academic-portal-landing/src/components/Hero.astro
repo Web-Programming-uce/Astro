@@ -1,0 +1,13 @@
+---
+interface Props { title: string; subtitle: string }
+const { title, subtitle } = Astro.props;
+---
+<section class="wrap">
+  <h1>{title}</h1>
+  <p>{subtitle}</p>
+  <slot />
+</section>
+<style>
+  section { text-align: center; padding-top: 48px; padding-bottom: 32px; }
+  h1 { font-size: clamp(2rem, 6vw, 3rem); margin: 0; }
+</style>

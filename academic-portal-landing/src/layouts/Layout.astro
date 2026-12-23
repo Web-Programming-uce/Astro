@@ -1,0 +1,29 @@
+---
+interface Props { title: string; description: string }
+const { title, description } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body><slot /></body>
+</html>
+
+<style is:global>
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font-family: system-ui, sans-serif; line-height: 1.6; color: #0f172a; background: #f8fafc; }
+  a { color: #1d4ed8; }
+  img { max-width: 100%; height: auto; border-radius: 12px; }
+  .wrap { max-width: 900px; margin: 0 auto; padding: 0 16px; }
+  .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+  .button { display: inline-block; background: #1d4ed8; color: #fff; padding: 10px 20px; border-radius: 8px; text-decoration: none; }
+</style>
