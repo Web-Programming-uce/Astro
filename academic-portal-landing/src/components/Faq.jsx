@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import React, { useState } from 'react';
 
 const items = [
   ['Who is it for?', 'Students and teachers who need academic information in one place.'],
